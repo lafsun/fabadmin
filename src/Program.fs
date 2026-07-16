@@ -12,6 +12,7 @@ type Model = {
     Timer: Timer.Model
     MyIP: MyIP.Model
     PixiDemo: PixiDemo.Model
+    EChartsDemo: EChartsDemo.Model
     Home: HomePage.Model
     UserProfile: UserProfile.Model
     SearchPage: SearchPage.Model
@@ -41,6 +42,7 @@ let init (result: Routes.Route option) =
     let timer, timerCmd = Timer.init ()
     let myIP, myIPCmd = MyIP.init ()
     let pixiDemo, pixiDemoCmd = PixiDemo.init ()
+    let eChartsDemo, eChartsDemoCmd = EChartsDemo.init ()
     let homePage, homePageCmd = HomePage.init "Welcome to Fable + Elmish Router!"
     let userprofile, userprofileCmd = UserProfile.init ""
     let searchModel, searchCmd = SearchPage.init "" None
@@ -54,6 +56,7 @@ let init (result: Routes.Route option) =
             Timer = timer
             MyIP = myIP
             PixiDemo = pixiDemo
+            EChartsDemo = eChartsDemo
             Home = homePage
             UserProfile = userprofile
             SearchPage = searchModel
@@ -67,6 +70,7 @@ let init (result: Routes.Route option) =
         Cmd.map AppTypes.Msg.TimerMsg timerCmd
         Cmd.map AppTypes.Msg.MyIPMsg myIPCmd
         Cmd.map AppTypes.Msg.PixiDemoMsg pixiDemoCmd
+        Cmd.map AppTypes.Msg.EChartsDemoMsg eChartsDemoCmd
         Cmd.map AppTypes.Msg.HomeMsg homePageCmd
         Cmd.map AppTypes.Msg.AppLayoutMsg layoutCmd
     ]
@@ -90,6 +94,10 @@ let update msg model =
     | AppTypes.Msg.PixiDemoMsg pixiDemoMsg ->
         let res, cmd = PixiDemo.update pixiDemoMsg model.PixiDemo
         { model with PixiDemo = res }, Cmd.map AppTypes.Msg.PixiDemoMsg cmd
+    
+    | AppTypes.Msg.EChartsDemoMsg eChartsDemoMsg ->
+        let res, cmd = EChartsDemo.update eChartsDemoMsg model.EChartsDemo
+        { model with EChartsDemo = res }, Cmd.map AppTypes.Msg.EChartsDemoMsg cmd
     
     | AppTypes.Msg.HomeMsg homeMsg ->
         let res, cmd = HomePage.update homeMsg model.Home
@@ -124,6 +132,9 @@ let view model dispatch =
         
         | Routes.Route.PixiDemo -> 
             PixiDemo.view model.PixiDemo (AppTypes.Msg.PixiDemoMsg >> dispatch)
+        
+        | Routes.Route.EChartsDemo -> 
+            EChartsDemo.view model.EChartsDemo (AppTypes.Msg.EChartsDemoMsg >> dispatch)
         
         | Routes.Route.User userName ->
             UserProfile.view model.UserProfile (AppTypes.Msg.UserMsg >> dispatch)

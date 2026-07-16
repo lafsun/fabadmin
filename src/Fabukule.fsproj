@@ -15,6 +15,7 @@
     <Compile Include="PixiDemo.fs" />
     <Compile Include="UserProfile.fs" />
     <Compile Include="SearchPage.fs" />
+    <Compile Include="EChartsDemo.fs" />
     <Compile Include="AppLayout.fs" />
     <Compile Include="AppTypes.fs" />
     <Compile Include="Program.fs" />

@@ -30,11 +30,12 @@ let update msg model =
 let view (model: Model) (dispatch: Msg -> unit) (currentRoute: Routes.Route) (content: JSX.Element) =
     JSX.jsx $"""
         import {{ Layout, Menu, Dropdown, Avatar, Space }} from 'antd'
-        import {{ HomeOutlined, PieChartOutlined, UserOutlined, SearchOutlined, LogoutOutlined, GlobalOutlined, ClockCircleOutlined, PictureOutlined }} from '@ant-design/icons'
+        import {{ HomeOutlined, PieChartOutlined, UserOutlined, SearchOutlined, LogoutOutlined, GlobalOutlined, ClockCircleOutlined, PictureOutlined, BarChartOutlined }} from '@ant-design/icons'
         
         <Layout style={{{{ height: '100vh', overflow: 'hidden' }}}}>
             <Layout.Header style={{{{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#001529', padding: '0 24px', flex: '0 0 auto' }}}}>
-                <div style={{{{ color: 'white', fontSize: '20px', fontWeight: 'bold' }}}}>
+                <div style={{{{ display: 'flex', alignItems: 'center', gap: '10px', color: 'white', fontSize: '20px', fontWeight: 'bold' }}}}>
+                    <img src="/logo.png" alt="Logo" style={{{{ height: '32px' }}}} />
                     Fabukule
                 </div>
                 <Dropdown menu={createObj [
@@ -75,7 +76,8 @@ let view (model: Model) (dispatch: Msg -> unit) (currentRoute: Routes.Route) (co
                             | Routes.Route.Timer -> "timer"
                             | Routes.Route.MyIP -> "myip"
                             | Routes.Route.PixiDemo -> "pixi"
-                            
+                            | Routes.Route.EChartsDemo -> "echarts"
+
                         |]}
                         onClick={fun e -> 
                             let key = e?key
@@ -88,6 +90,7 @@ let view (model: Model) (dispatch: Msg -> unit) (currentRoute: Routes.Route) (co
                                 | "timer" -> Routes.Route.Timer
                                 | "myip" -> Routes.Route.MyIP
                                 | "pixi" -> Routes.Route.PixiDemo
+                                | "echarts" -> Routes.Route.EChartsDemo
                                 | _ -> Routes.Route.Home
                             
                             dispatch (NavigateTo route)
@@ -98,6 +101,7 @@ let view (model: Model) (dispatch: Msg -> unit) (currentRoute: Routes.Route) (co
                             {| key = "timer"; icon = JSX.jsx $"<ClockCircleOutlined />"; label = "Timer" |}
                             {| key = "myip"; icon = JSX.jsx $"<GlobalOutlined />"; label = "My IP" |}
                             {| key = "pixi"; icon = JSX.jsx $"<PictureOutlined />"; label = "PixiJS" |}
+                            {| key = "echarts"; icon = JSX.jsx $"<BarChartOutlined />"; label = "ECharts" |}
                             {| key = "user"; icon = JSX.jsx $"<UserOutlined />"; label = "User" |}
                             {| key = "search"; icon = JSX.jsx $"<SearchOutlined />"; label = "Search" |}
                         |]}
