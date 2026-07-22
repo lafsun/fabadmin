@@ -13,6 +13,7 @@
     <Compile Include="Routes.fs" />
     <Compile Include="HomePage.fs" />
     <Compile Include="PixiDemo.fs" />
+    <Compile Include="BabylonDemo.fs" />
     <Compile Include="UserProfile.fs" />
     <Compile Include="SearchPage.fs" />
     <Compile Include="EChartsDemo.fs" />

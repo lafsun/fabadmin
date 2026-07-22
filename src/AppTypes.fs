@@ -10,6 +10,7 @@ type Msg =
     | MyIPMsg of MyIP.Msg
     | PixiDemoMsg of PixiDemo.Msg
     | EChartsDemoMsg of EChartsDemo.Msg
+    | BabylonDemoMsg of BabylonDemo.Msg
     | HomeMsg of HomePage.Msg
     | UserMsg of UserProfile.Msg
     | SearchMsg of SearchPage.Msg

@@ -9,6 +9,7 @@ type Route =
     | MyIP
     | PixiDemo
     | EChartsDemo
+    | BabylonDemo
     | User of string
     | Search of string * string option
 
@@ -21,6 +22,7 @@ let routeParser : Parser<Route->Route, _> =
           map MyIP (s "myip")
           map PixiDemo (s "pixi")
           map EChartsDemo (s "echarts")
+          map BabylonDemo (s "babylon")
           map User (s "user" </> str)
           map (fun name age -> Search(name, age)) (s "search" </> str <?> stringParam "age") ]
 
@@ -33,6 +35,7 @@ let parseRoute (route: Route) : string =
     | MyIP -> "/myip"
     | PixiDemo -> "/pixi"
     | EChartsDemo -> "/echarts"
+    | BabylonDemo -> "/babylon"
     | User name -> $"/user/{name}"
     | Search (query, ageOpt) ->
         match ageOpt with
